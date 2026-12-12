@@ -1,8 +1,16 @@
-setup_postgres:
-	docker build --no-cache -t postgres_with_cities .
-	docker rm -f postgres_cities
-	docker run -d \
-		--name postgres_cities \
-		-e POSTGRES_PASSWORD=1234 \
-		-e POSTGRES_DB=cities_db \
-		-p 5432:5432 postgres_with_cities
+.PHONY: up down db test
+
+# Start database, backend and UI
+up:
+	docker compose up --build
+
+# Stop everything and remove the database volume
+down:
+	docker compose down -v
+
+# Start only the database (for running the backend with ./gradlew run)
+db:
+	docker compose up --build -d db
+
+test:
+	./gradlew test
