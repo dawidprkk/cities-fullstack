@@ -1,7 +1,7 @@
 postgres:
   driver-class: "org.postgresql.Driver"
-  user: "postgres"
-  password: "1234"
-  url: "jdbc:postgresql://localhost:5432/cities_db"
+  url: "${POSTGRES_URL:jdbc:postgresql://localhost:5432/cities_db}"
+  user: "${POSTGRES_USER:postgres}"
+  password: "${POSTGRES_PASSWORD:}"
 page:
   pageSize: 10

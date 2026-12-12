@@ -234,3 +234,5 @@ nb-configuration.xml
 ## OS X
 ##############################
 .DS_Store
+# Local environment variables
+.env
